@@ -1,382 +1,658 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment App — Demo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPay Demo</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
+body {
+    background: #e9e9ee;
+    color: #222;
+}
+
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: #fff;
+    position: relative;
+    padding-bottom: 80px;
+}
+
+/* DEMO WARNING */
+
+.demo {
+    background: #ffd84d;
+    color: #222;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 7px;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(145deg, #5f259f, #742bbd);
+    color: white;
+    padding: 20px;
+    border-radius: 0 0 25px 25px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: white;
+    color: #6526a5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.username {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.upi-id {
+    font-size: 11px;
+    opacity: .8;
+    margin-top: 3px;
+}
+
+.menu {
+    font-size: 25px;
+}
+
+/* BALANCE */
+
+.balance-card {
+    margin: -2px 18px 20px;
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+.bank-name {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.balance-title {
+    font-size: 13px;
+    color: #777;
+}
+
+.balance {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 6px 0 14px;
+}
+
+.hide-balance {
+    letter-spacing: 5px;
+}
+
+.balance-btn {
+    border: none;
+    background: #eee5f8;
+    color: #6325a5;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* QUICK ACTIONS */
+
+.section {
+    padding: 5px 20px 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.action {
+    text-align: center;
+    cursor: pointer;
+}
+
+.action-icon {
+    width: 52px;
+    height: 52px;
+    margin: auto;
+    background: #f1eafa;
+    color: #6325a5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    transition: .2s;
+}
+
+.action:hover .action-icon {
+    transform: scale(1.08);
+}
+
+.action p {
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* PROMO CARD */
+
+.promo {
+    margin: 5px 20px 22px;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#eee2ff,#f8f2ff);
+}
+
+.promo h3 {
+    color: #5f259f;
+    margin-bottom: 5px;
+}
+
+.promo p {
+    font-size: 12px;
+    color: #666;
+}
+
+/* TRANSACTIONS */
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.tx-icon {
+    width: 42px;
+    height: 42px;
+    background: #eee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tx-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tx-date {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.debit {
+    color: #d33;
+    font-weight: bold;
+}
+
+.credit {
+    color: #168a45;
+    font-weight: bold;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    height: 70px;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-item {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nav-icon {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: #6325a5;
+    font-weight: bold;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 360px;
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+}
+
+.modal-box h2 {
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+    background: #6325a5;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 22px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 500px) {
     body {
-      background: #f5f5f7;
-      min-height: 100vh;
+        padding: 20px 0;
     }
 
     .app {
-      max-width: 430px;
-      min-height: 100vh;
-      margin: auto;
-      background: white;
-      position: relative;
-      overflow: hidden;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 30px rgba(0,0,0,.15);
     }
 
-    /* Header */
-    .header {
-      background: #5f259f;
-      color: white;
-      padding: 22px 20px 30px;
-      border-radius: 0 0 24px 24px;
+    .bottom-nav {
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        border-radius: 0 0 20px 20px;
     }
-
-    .demo-label {
-      background: #ffd84d;
-      color: #222;
-      text-align: center;
-      padding: 7px;
-      font-size: 12px;
-      font-weight: bold;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-
-    .profile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      background: white;
-      color: #5f259f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 18px;
-    }
-
-    .name {
-      font-size: 17px;
-      font-weight: bold;
-    }
-
-    .bank {
-      font-size: 12px;
-      opacity: .85;
-      margin-top: 4px;
-    }
-
-    /* Balance card */
-    .balance-card {
-      margin: -5px 18px 20px;
-      background: white;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 5px 20px rgba(0,0,0,.12);
-    }
-
-    .balance-title {
-      color: #777;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .balance {
-      font-size: 32px;
-      font-weight: bold;
-      color: #222;
-      letter-spacing: .5px;
-    }
-
-    .hidden {
-      letter-spacing: 5px;
-    }
-
-    .toggle {
-      margin-top: 15px;
-      border: none;
-      background: #f0e9f8;
-      color: #5f259f;
-      padding: 9px 15px;
-      border-radius: 20px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* Sections */
-    .section {
-      padding: 5px 20px 20px;
-    }
-
-    .section h3 {
-      font-size: 18px;
-      margin-bottom: 15px;
-    }
-
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .menu-item {
-      border: 1px solid #eee;
-      border-radius: 14px;
-      padding: 18px;
-      background: white;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .menu-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0,0,0,.08);
-    }
-
-    .icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #f0e9f8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5f259f;
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .menu-item strong {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .menu-item span {
-      color: #777;
-      font-size: 12px;
-    }
-
-    /* Transactions */
-    .transaction {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .transaction-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .transaction-icon {
-      width: 40px;
-      height: 40px;
-      background: #eee;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .transaction-name {
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .transaction-date {
-      font-size: 11px;
-      color: #888;
-      margin-top: 4px;
-    }
-
-    .amount {
-      font-weight: bold;
-    }
-
-    .credit {
-      color: #168a45;
-    }
-
-    .debit {
-      color: #d33;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 25px 10px;
-      color: #999;
-      font-size: 11px;
-    }
-  </style>
+}
+</style>
 </head>
+
 
 <body>
 
-  <div class="app">
+<div class="app">
+
+    <div class="demo">
+        DEMO PAYMENT APP • FICTIONAL DATA • NOT A REAL BANK ACCOUNT
+    </div>
+
+
+    <!-- HEADER -->
 
     <header class="header">
 
-      <div class="demo-label">
-        DEMO / UI MOCKUP — NOT A REAL BANK BALANCE
-      </div>
+        <div class="top">
 
-      <div class="profile">
+            <div class="user">
 
-        <div class="profile-left">
-          <div class="avatar">S</div>
+                <div class="avatar">
+                    D
+                </div>
 
-          <div>
-            <div class="name">Demo User</div>
-            <div class="bank">Demo Bank •••• 1234</div>
-          </div>
+                <div>
+                    <div class="username">
+                        Demo User
+                    </div>
+
+                    <div class="upi-id">
+                        demo@upay
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="menu">
+                ⋮
+            </div>
+
         </div>
 
-        <div>⋮</div>
-
-      </div>
     </header>
 
 
+    <!-- BALANCE -->
+
     <div class="balance-card">
 
-      <div class="balance-title">
-        Available Balance
-      </div>
+        <div class="bank-name">
+            🏦 Demo Bank •••• 1234
+        </div>
 
-      <div id="balance" class="balance hidden">
-        ₹3,50,000
-      </div>
+        <div class="balance-title">
+            Available Balance
+        </div>
 
-      <button class="toggle" onclick="toggleBalance()">
-        Show Balance
-      </button>
+        <div id="balance" class="balance hide-balance">
+            ₹••••••
+        </div>
+
+        <button class="balance-btn" onclick="toggleBalance()">
+            Show Balance
+        </button>
 
     </div>
 
 
+    <!-- ACTIONS -->
+
     <section class="section">
 
-      <h3>Payments</h3>
-
-      <div class="menu">
-
-        <div class="menu-item">
-          <div class="icon">↗</div>
-          <strong>Send Money</strong>
-          <span>Transfer money</span>
+        <div class="section-title">
+            Quick Actions
         </div>
 
-        <div class="menu-item">
-          <div class="icon">↓</div>
-          <strong>Receive Money</strong>
-          <span>Accept payments</span>
-        </div>
+        <div class="actions">
 
-        <div class="menu-item">
-          <div class="icon">⌕</div>
-          <strong>Check Balance</strong>
-          <span>View demo balance</span>
-        </div>
+            <div class="action" onclick="openModal('Send Money')">
+                <div class="action-icon">↗</div>
+                <p>Send</p>
+            </div>
 
-        <div class="menu-item">
-          <div class="icon">▣</div>
-          <strong>Transactions</strong>
-          <span>View activity</span>
-        </div>
+            <div class="action" onclick="openModal('Receive Money')">
+                <div class="action-icon">↓</div>
+                <p>Receive</p>
+            </div>
 
-      </div>
+            <div class="action" onclick="openModal('Scan QR')">
+                <div class="action-icon">▣</div>
+                <p>Scan</p>
+            </div>
+
+            <div class="action" onclick="openModal('Recharge')">
+                <div class="action-icon">⚡</div>
+                <p>Recharge</p>
+            </div>
+
+        </div>
 
     </section>
 
 
-    <section class="section">
+    <!-- PROMO -->
 
-      <h3>Recent Activity</h3>
+    <div class="promo">
 
-      <div class="transaction">
+        <h3>Pay smarter with UPay</h3>
 
-        <div class="transaction-left">
-          <div class="transaction-icon">A</div>
+        <p>
+            This is a fictional demonstration interface
+            created for learning HTML, CSS and JavaScript.
+        </p>
 
-          <div>
-            <div class="transaction-name">Demo Store</div>
-            <div class="transaction-date">Today, 10:30 AM</div>
-          </div>
-        </div>
-
-        <div class="amount debit">
-          - ₹850
-        </div>
-
-      </div>
-
-
-      <div class="transaction">
-
-        <div class="transaction-left">
-          <div class="transaction-icon">R</div>
-
-          <div>
-            <div class="transaction-name">Demo Transfer</div>
-            <div class="transaction-date">Yesterday, 4:20 PM</div>
-          </div>
-        </div>
-
-        <div class="amount credit">
-          + ₹5,000
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <div class="footer">
-      This is a fictional educational UI demonstration.
-      No real bank or payment information is displayed.
     </div>
 
-  </div>
+
+    <!-- TRANSACTIONS -->
+
+    <section class="section">
+
+        <div class="section-title">
+            Recent Transactions
+        </div>
 
 
-  <script>
-    function toggleBalance() {
+        <div class="transaction">
 
-      const balance = document.getElementById("balance");
-      const button = document.querySelector(".toggle");
+            <div class="transaction-left">
 
-      if (balance.classList.contains("hidden")) {
+                <div class="tx-icon">
+                    🛒
+                </div>
 
-        balance.classList.remove("hidden");
+                <div>
+                    <div class="tx-name">
+                        Demo Store
+                    </div>
+
+                    <div class="tx-date">
+                        Today • 10:30 AM
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="debit">
+                -₹850
+            </div>
+
+        </div>
+
+
+        <div class="transaction">
+
+            <div class="transaction-left">
+
+                <div class="tx-icon">
+                    👤
+                </div>
+
+                <div>
+                    <div class="tx-name">
+                        Demo Transfer
+                    </div>
+
+                    <div class="tx-date">
+                        Yesterday • 4:20 PM
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="credit">
+                +₹5,000
+            </div>
+
+        </div>
+
+
+        <div class="transaction">
+
+            <div class="transaction-left">
+
+                <div class="tx-icon">
+                    📱
+                </div>
+
+                <div>
+                    <div class="tx-name">
+                        Demo Recharge
+                    </div>
+
+                    <div class="tx-date">
+                        07 Aug • 8:15 PM
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="debit">
+                -₹299
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAV -->
+
+    <nav class="bottom-nav">
+
+        <div class="nav-item active">
+            <div class="nav-icon">⌂</div>
+            Home
+        </div>
+
+        <div class="nav-item" onclick="openModal('History')">
+            <div class="nav-icon">↔</div>
+            History
+        </div>
+
+        <div class="nav-item" onclick="openModal('Profile')">
+            <div class="nav-icon">●</div>
+            Profile
+        </div>
+
+    </nav>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <h2 id="modalTitle">
+            Demo
+        </h2>
+
+        <p>
+            This feature is part of the fictional UPay
+            demonstration and does not perform real payments.
+        </p>
+
+        <button class="close" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Balance */
+
+let balanceVisible = false;
+
+function toggleBalance() {
+
+    const balance = document.getElementById("balance");
+    const button = document.querySelector(".balance-btn");
+
+    balanceVisible = !balanceVisible;
+
+    if (balanceVisible) {
+
+        balance.textContent = "₹3,50,000";
+        balance.classList.remove("hide-balance");
         button.textContent = "Hide Balance";
 
-      } else {
+    } else {
 
-        balance.classList.add("hidden");
+        balance.textContent = "₹••••••";
+        balance.classList.add("hide-balance");
         button.textContent = "Show Balance";
 
-      }
     }
-  </script>
+}
+
+
+/* Modal */
+
+function openModal(title) {
+
+    document.getElementById("modalTitle").textContent =
+        title + " — Demo";
+
+    document.getElementById("modal").style.display =
+        "flex";
+}
+
+
+function closeModal() {
+
+    document.getElementById("modal").style.display =
+        "none";
+}
+
+
+/* Close modal when clicking outside */
+
+document.getElementById("modal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeModal();
+        }
+
+    }
+);
+
+</script>
 
 </body>
 </html>
